@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#233d32">
+<title>Sleep Garden | 睡眠分析</title>
+<style>
+:root{--bg:#f4f1e8;--paper:#fffdf7;--ink:#26382f;--muted:#788178;--green:#365b48;--sage:#dce6d8;--line:#e8e5da;--gold:#d6b978;--shadow:0 12px 35px #253c2d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}header{background:linear-gradient(120deg,#203c30,#42644e);color:#fff;padding:28px max(22px,calc((100vw - 1080px)/2)) 30px}header .eyebrow{font-size:11px;letter-spacing:.18em;opacity:.75}h1{font-family:Georgia,serif;font-size:clamp(30px,6vw,44px);font-weight:500;margin:8px 0}header p{margin:0;color:#e2eadf;font-size:13px}.wrap{max-width:1080px;margin:auto;padding:22px 18px 50px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.date{color:var(--muted);font-size:12px}.btn{border:0;border-radius:999px;padding:11px 17px;background:var(--green);color:#fff;font-weight:600;font-size:13px;cursor:pointer}.btn.secondary{background:var(--sage);color:var(--green)}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow)}.upload{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.upload h2,.section-title{font-size:16px;margin:0 0 7px}.upload p,.hint{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.upload input{display:none}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.metric{padding:17px}.metric .label{font-size:11px;color:var(--muted)}.metric .value{font-size:27px;font-weight:650;margin:7px 0 2px;letter-spacing:-.04em}.metric .sub{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}.chart{height:210px;width:100%;display:block}.chart text{font-size:10px;fill:#879087}.bar{fill:#719078}.bar:hover{fill:#365b48}.insight{background:#edf2e9;border-radius:15px;padding:15px;margin-top:12px;font-size:13px;line-height:1.8}.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:13px}.history{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}.history th,.history td{padding:10px 7px;text-align:left;border-bottom:1px solid var(--line)}.history th{color:var(--muted);font-weight:500}.foot{font-size:10px;color:var(--muted);line-height:1.7;margin:18px 3px}.tag{display:inline-block;background:#edf2e9;color:#45634d;padding:4px 8px;border-radius:99px;font-size:10px}.notice{font-size:11px;color:var(--muted);margin-top:10px}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.metric .value{font-size:24px}.card{padding:16px}header{padding-top:25px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">YOUR PERSONAL SLEEP JOURNAL</div><h1>Sleep Garden</h1><p>眠りを記録して、毎日のコンディションを見つめる。</p></header>
+<main class="wrap">
+<div class="top"><span class="date" id="rangeLabel">データを読み込むと分析が始まります</span><span class="tag">PRIVATE · DEVICE ONLY</span></div>
+<section class="card upload">
+<div><h2>🌿 睡眠データを取り込む</h2><p>Sleep Cycleから書き出したCSVを選択してください。データはこのブラウザ内で処理されます。</p><div class="notice">CSVはGitHubや外部サーバーに送信されません。</div></div>
+<label class="btn" for="csvFile">CSVを選択する</label><input id="csvFile" type="file" accept=".csv,text/csv">
+</section>
+<section class="grid">
+<div class="card metric"><div class="label">平均睡眠時間</div><div class="value" id="avgDuration">--</div><div class="sub" id="durationSub">記録なし</div></div>
+<div class="card metric"><div class="label">平均就寝時刻</div><div class="value" id="avgBed">--</div><div class="sub">睡眠開始の平均</div></div>
+<div class="card metric"><div class="label">平均起床時刻</div><div class="value" id="avgWake">--</div><div class="sub">起床の平均</div></div>
+<div class="card metric"><div class="label">記録日数</div><div class="value" id="daysCount">0</div><div class="sub">読み込み済みデータ</div></div>
+</section>
+<div class="layout">
+<section class="card"><h2 class="section-title">睡眠時間の推移</h2><p class="hint">日ごとの睡眠時間（時間）</p><div id="durationChart" class="empty">CSVを読み込むとグラフが表示されます。</div></section>
+<section class="card"><h2 class="section-title">睡眠リズムの傾向</h2><p class="hint">記録から見える小さな変化</p><div id="insight" class="insight">データを取り込むと、睡眠時間や時刻の傾向をまとめます。</div><div class="notice">この分析は記録データの集計であり、医学的な診断ではありません。</div></section>
+</div>
+<section class="card" style="margin-top:14px"><h2 class="section-title">最近の記録</h2><div id="history" class="empty">まだ記録がありません。</div></section>
+<p class="foot">Sleep Garden · CSVデータは端末内のブラウザでのみ処理されます。ページを閉じても記録を保持したい場合は、同じ端末・ブラウザで利用してください。睡眠計測値は推定値を含む場合があります。</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let records=[];
+function parseCSV(s){const rows=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){row.push(v);v=''}else if((c==='\\n'||c==='\\r')&&!q){if(c==='\\r'&&s[i+1]==='\\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x.trim()))rows.push(row);return rows}
+function norm(s){return String(s||'').toLowerCase().replace(/[ _-]/g,'')}
+function pick(headers,terms){return headers.findIndex(h=>terms.some(t=>norm(h).includes(norm(t))))}
+function parseDate(v){if(!v)return null;let d=new Date(v);if(!isNaN(d))return d;const m=String(v).match(/(\d{1,4})[/.年-](\d{1,2})[/.月-](\d{1,2})/);if(m){if(m[1].length===4)return new Date(+m[1],+m[2]-1,+m[3]);return new Date(+m[3],+m[1]-1,+m[2])}return null}
+function duration(v){if(!v)return null;let s=String(v).trim();let m=s.match(/^(\d+(?:\.\d+)?)\s*$/);if(m){let n=+m[1];return n>24?n/60:n}m=s.match(/(?:(\d+)\s*(?:h|時間))?\s*(?:(\d+)\s*(?:m|min|分))?/i);if(m&&(m[1]||m[2]))return +(m[1]||0)+ +(m[2]||0)/60;return null}
+function timeMinutes(v){if(!v)return null;let m=String(v).match(/(\d{1,2}):(\d{2})/);if(m)return +m[1]*60 + +m[2];let d=new Date(v);return isNaN(d)?null:d.getHours()*60+d.getMinutes()}
+function fmtTime(min){if(min==null)return'--';min=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')}
+function avg(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:null}
+function fmtDur(h){return h==null?'--':Math.floor(h)+'時間'+Math.round((h%1)*60)+'分'}
+function render(){const n=records.length;const ds=records.map(r=>r.dur).filter(x=>x!=null);const beds=records.map(r=>r.bed).filter(x=>x!=null);const wakes=records.map(r=>r.wake).filter(x=>x!=null);const a=avg(ds);$('avgDuration').textContent=fmtDur(a);$('durationSub').textContent=a==null?'睡眠時間の列を確認してください':'平均 '+n+' 件';$('avgBed').textContent=fmtTime(avg(beds));$('avgWake').textContent=fmtTime(avg(wakes));$('daysCount').textContent=n;$('rangeLabel').textContent=n?records[0].date.toLocaleDateString('ja-JP')+' — '+records[n-1].date.toLocaleDateString('ja-JP'):'データを読み込むと分析が始まります';
+if(!n){$('durationChart').className='empty';$('durationChart').textContent='CSVを読み込むとグラフが表示されます。';$('history').className='empty';$('history').textContent='まだ記録がありません。';return}
+const vals=records.slice(-14);const max=Math.max(9,...vals.map(r=>r.dur||0));const w=520,h=190,p=25,bw=Math.min(25,Math.max(8,(w-2*p)/vals.length-8));let svg='<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="睡眠時間の棒グラフ">';[4,6,8].forEach(t=>{let y=h-p-(t/max)*(h-2*p);svg+='<line x1="'+p+'" y1="'+y+'" x2="'+(w-p)+'" y2="'+y+'" stroke="#e8e5da"/><text x="2" y="'+(y+3)+'">'+t+'h</text>'});vals.forEach((r,i)=>{let x=p+i*((w-2*p)/vals.length)+((w-2*p)/vals.length-bw)/2;let bh=(r.dur||0)/max*(h-2*p);svg+='<rect class="bar" x="'+x+'" y="'+(h-p-bh)+'" width="'+bw+'" height="'+bh+'" rx="5"><title>'+r.date.toLocaleDateString('ja-JP')+' '+fmtDur(r.dur)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(h-5)+'" text-anchor="middle">'+(r.date.getMonth()+1)+'/'+r.date.getDate()+'</text>'});svg+='</svg>';$('durationChart').className='';$('durationChart').innerHTML=svg;
+let msg='';if(a!=null){if(a<7)msg='記録上の平均睡眠時間は7時間未満です。日中の眠気や集中しづらさがないかも振り返り、休息を確保できる生活リズムを考えてみましょう。';else if(a<9)msg='睡眠時間は平均 '+fmtDur(a)+' です。日ごとのばらつきや、起床後のすっきり感も一緒に見てみましょう。';else msg='平均睡眠時間は '+fmtDur(a)+' です。長さだけでなく、毎日のリズムや起床時の調子も確認しましょう。'}if(beds.length>1){let spread=Math.max(...beds)-Math.min(...beds);spread=Math.min(spread,1440-spread);if(spread>90)msg+=' 就寝時刻には日ごとの幅があります。無理のない範囲で起床・就寝のリズムを整えると、変化を観察しやすくなります。'}$('insight').textContent=msg||'睡眠時間や時刻の列を読み取れませんでした。CSVの列名を確認してください。';
+$('history').className='';$('history').innerHTML='<table class="history"><thead><tr><th>日付</th><th>睡眠時間</th><th>就寝</th><th>起床</th></tr></thead><tbody>'+records.slice(-10).reverse().map(r=>'<tr><td>'+r.date.toLocaleDateString('ja-JP')+'</td><td>'+fmtDur(r.dur)+'</td><td>'+fmtTime(r.bed)+'</td><td>'+fmtTime(r.wake)+'</td></tr>').join('')+'</tbody></table>'}
+$('csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const text=await f.text();const rows=parseCSV(text);if(rows.length<2)throw Error('データ行がありません');const headers=rows[0].map(x=>x.trim());let di=pick(headers,['date','日付','startdate','sleepdate']);let si=pick(headers,['sleepstart','bedtime','starttime','就寝','開始']);let wi=pick(headers,['wake','endtime','起床','wakeup']);let du=pick(headers,['duration','sleepduration','asleep','睡眠時間','睡眠の長さ','total']);if(di<0)di=0;records=rows.slice(1).map(row=>{const date=parseDate(row[di])||parseDate(row[si]);if(!date)return null;let dur=du>=0?duration(row[du]):null;let bed=si>=0?timeMinutes(row[si]):null;let wake=wi>=0?timeMinutes(row[wi]):null;if(dur==null&&bed!=null&&wake!=null){dur=(wake-bed)/60;if(dur<0)dur+=24}return{date,dur,bed,wake}}).filter(Boolean).sort((a,b)=>a.date-b.date);if(!records.length)throw Error('日付を読み取れませんでした。CSVの列名・形式を確認してください');render()}catch(err){alert('CSVを読み込めませんでした：'+err.message+'\\nSleep CycleのCSV形式や列名を確認してください。')}e.target.value=''});
+</script></body></html>
